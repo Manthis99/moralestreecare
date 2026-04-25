@@ -116,6 +116,10 @@ ul {
   gap: 0.5rem;
 }
 
+.btn svg {
+  flex-shrink: 0;
+}
+
 .btn-primary {
   background-color: var(--primary);
   color: white;
@@ -183,6 +187,10 @@ ul {
   color: var(--primary-light);
 }
 
+.nav-phone {
+  white-space: nowrap;
+}
+
 /* Hero Section */
 .hero {
   position: relative;
@@ -208,13 +216,23 @@ ul {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(0, 0, 0, 0.5);
+  background:
+    linear-gradient(90deg, rgba(5, 19, 12, 0.84), rgba(5, 19, 12, 0.62)),
+    rgba(0, 0, 0, 0.22);
 }
 
 .hero-content {
-  max-width: 800px;
+  max-width: 900px;
   padding: 0 1rem;
   animation: fadeInUp 1s ease-out;
+}
+
+.hero-kicker {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .hero-title {
@@ -238,10 +256,36 @@ ul {
   flex-wrap: wrap;
 }
 
+.response-note {
+  display: inline-block;
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 /* Trust Bar */
 .trust-bar {
   display: flex;
   align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.trust-items {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.trust-items div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 @media (max-width: 768px) {
@@ -320,6 +364,15 @@ ul {
   margin-top: 2rem;
 }
 
+.left-subtitle {
+  margin: 0 0 2rem 0;
+  text-align: left;
+}
+
+.about-cta {
+  margin-top: 2.5rem;
+}
+
 .feature-item {
   display: flex;
   align-items: flex-start;
@@ -350,6 +403,12 @@ ul {
   box-shadow: var(--shadow-lg);
 }
 
+.trust-image {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
 .trust-badge {
   position: absolute;
   bottom: -20px;
@@ -368,6 +427,43 @@ ul {
   font-weight: 800;
   color: var(--primary);
   line-height: 1;
+}
+
+.trust-badge-copy {
+  color: var(--text-main);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.process-grid {
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.process-card {
+  padding: 1.5rem;
+  background: var(--bg-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.gallery-grid {
+  gap: 1rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 /* Testimonials */
@@ -419,6 +515,15 @@ ul {
   color: var(--text-main);
 }
 
+.author-meta {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.proof-card {
+  border-color: rgba(46, 139, 87, 0.28);
+}
+
 /* CTA Banner */
 .cta-banner {
   background-color: var(--primary);
@@ -453,6 +558,30 @@ ul {
   background: var(--bg-secondary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+.estimate-panel {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-grid {
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-spacing {
+  margin-bottom: 1.5rem;
+}
+
+.form-call-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.125rem;
 }
 
 /* Forms */
@@ -582,6 +711,10 @@ textarea.form-control {
   margin-top: 0.25rem;
 }
 
+a.contact-item:hover {
+  color: white;
+}
+
 .footer-bottom {
   border-top: 1px solid #374151;
   padding-top: 2rem;
@@ -598,5 +731,52 @@ textarea.form-control {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-phone {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-actions .btn {
+    width: min(100%, 360px);
+  }
+
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-padding: 4rem 1.25rem;
+  }
+
+  .navbar {
+    padding: 1rem 0;
+  }
+
+  .nav-container {
+    gap: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.05rem;
+  }
+
+  .nav-phone {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .nav-phone svg {
+    display: none;
+  }
+
+  .estimate-panel {
+    padding: 1.5rem;
+  }
+
+  .trust-badge {
+    right: 1rem;
+    bottom: 1rem;
   }
 }

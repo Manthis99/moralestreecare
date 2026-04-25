@@ -1,182 +1,205 @@
-import React from 'react';
-import { Leaf, MapPin, Phone, Mail, Clock, CheckCircle2, ChevronRight, Star } from 'lucide-react';
+import {
+  BadgeCheck,
+  Camera,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Star,
+  TreePine,
+  Truck
+} from 'lucide-react';
 import './index.css';
+
+const phone = '224-856-5569';
+const cleanPhone = phone.replaceAll('-', '');
+const email = 'moralestreeservice08@gmail.com';
+const address = '1025 Abbeywood Ct, Elgin, IL 60120';
+const facebook = 'https://www.facebook.com/MoralesTreeService/';
+const instagram = 'https://www.instagram.com/moralestreeservice08/?hl=en';
+const yelp = 'https://www.yelp.com/biz/morales-tree-service-elgin';
+
+const services = [
+  {
+    title: 'Tree Removal',
+    image: '/images/green-lift-tree.jpg',
+    desc: 'Remove hazardous, dead, storm-damaged, or poorly placed trees with the right crew, equipment, and cleanup plan.'
+  },
+  {
+    title: 'Tree Trimming',
+    image: '/images/climbing-tree-cut.jpg',
+    desc: 'Clear rooflines, raise low limbs, thin heavy canopies, and reduce branch risk before small issues become expensive.'
+  },
+  {
+    title: 'Stump Grinding',
+    image: '/images/tree-log.jpg',
+    desc: 'Grind stumps below grade so the yard is safer, cleaner, and ready for grass, mulch, planting, or a new project.'
+  },
+  {
+    title: 'Land Clearing',
+    image: '/images/uprooted-tree.jpg',
+    desc: 'Clear brush, overgrowth, tree debris, and unwanted vegetation so the property becomes usable again.'
+  },
+  {
+    title: 'Tree Planting',
+    image: '/images/unsplash-tree.jpg',
+    desc: 'Add the right trees in the right places with practical guidance for shade, curb appeal, and long-term growth.'
+  },
+  {
+    title: 'Firewood',
+    image: '/images/process-chip.webp',
+    desc: 'Ask about available firewood when you call for tree work, removal, or seasonal cleanup.'
+  }
+];
+
+const gallery = [
+  ['/images/green-lift-tree.jpg', 'Tree removal with lift equipment'],
+  ['/images/climbing-tree-cut.jpg', 'Arborist cutting branches'],
+  ['/images/cutting-small-tree.jpg', 'Trimming smaller tree limbs'],
+  ['/images/tree-removal.jpg', 'Tree removal work'],
+  ['/images/uprooted-tree.jpg', 'Large tree removal project'],
+  ['/images/tree-log.jpg', 'Cut tree logs after removal']
+];
+
+function Stars() {
+  return (
+    <div className="stars" aria-label="Five star rating">
+      {[1, 2, 3, 4, 5].map((item) => (
+        <Star key={item} fill="currentColor" size={20} />
+      ))}
+    </div>
+  );
+}
 
 function App() {
   return (
     <div className="app-container">
-      {/* Navigation */}
       <nav className="navbar">
         <div className="container nav-container">
-          <div className="logo">
-            <Leaf className="logo-icon" size={32} />
-            <span>Chino's Tree Care</span>
-          </div>
+          <a className="logo" href="#top" aria-label="Morales Tree Service home">
+            <TreePine className="logo-icon" size={32} />
+            <span>Morales Tree Service</span>
+          </a>
           <div className="nav-links">
             <a href="#services">Services</a>
-            <a href="#about">About Us</a>
+            <a href="#about">Why Morales</a>
             <a href="#testimonials">Reviews</a>
             <a href="#contact">Contact</a>
           </div>
-          <a href="#estimate" className="btn btn-primary" style={{ padding: '0.5rem 1.25rem' }}>
-            Get a Quote
+          <a href={`tel:${cleanPhone}`} className="btn btn-primary nav-phone">
+            <Phone size={18} /> {phone}
           </a>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="hero">
-        <img 
-          src="/images/chins_hero.png" 
-          alt="Beautiful brick driveway and lawn" 
-          className="hero-bg" 
+      <section className="hero" id="top">
+        <img
+          src="/images/green-lift-tree.jpg"
+          alt="Morales-style tree service crew working from a green lift"
+          className="hero-bg"
         />
         <div className="hero-overlay"></div>
         <div className="container hero-content">
-          <h1 className="hero-title">Schaumburg's Most Trusted Tree Service — 4.9 Stars, 250+ Reviews</h1>
+          <p className="hero-kicker">Elgin, Illinois tree service since 2008</p>
+          <h1 className="hero-title">Tree problems handled before they become property problems.</h1>
           <p className="hero-subtitle">
-            Professional tree removal, pruning, stump grinding, and hardscaping across Cook, DuPage, Kane, Lake, Will, and McHenry Counties.
+            Morales Tree Service removes hazardous trees, trims unsafe limbs, grinds stumps, clears land, plants trees, and provides firewood with free estimates from a fully equipped, insured crew.
           </p>
-          <div className="hero-actions" style={{ flexDirection: 'column', gap: '0.75rem', alignItems: 'center' }}>
-            <div style={{ display: 'flex', gap: '1rem' }}>
-              <a href="#estimate" className="btn btn-primary">
-                Get a Free Estimate <ChevronRight size={20} />
-              </a>
-              <button className="btn btn-outline">
-                Our Services
-              </button>
-            </div>
-            <span style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem', fontWeight: '500' }}>We typically respond within 24 hours</span>
+          <div className="hero-actions">
+            <a href={`tel:${cleanPhone}`} className="btn btn-primary">
+              Call for a Free Estimate <ChevronRight size={20} />
+            </a>
+            <a href="#services" className="btn btn-outline">
+              View Services
+            </a>
           </div>
+          <span className="response-note">Call now: {phone}</span>
         </div>
       </section>
 
-      {/* Trust Bar */}
-      <div className="trust-bar section-bg" style={{ padding: '1.5rem 0', borderBottom: '1px solid var(--border-color)' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', fontWeight: '600', color: 'var(--text-main)', fontSize: '0.95rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <CheckCircle2 size={18} color="var(--primary)" /> Licensed & Insured
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Star size={18} fill="var(--primary)" color="var(--primary)" /> 4.9★ / 250+ Reviews
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <MapPin size={18} color="var(--primary)" /> Serving 6 Illinois Counties
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <CheckCircle2 size={18} color="var(--primary)" /> Free Estimates
-          </div>
+      <div className="trust-bar section-bg">
+        <div className="container trust-items">
+          <div><CheckCircle2 size={18} color="var(--primary)" /> Fully equipped & insured</div>
+          <div><BadgeCheck size={18} color="var(--primary)" /> Serving since 2008</div>
+          <div><MapPin size={18} color="var(--primary)" /> Based in Elgin, IL</div>
+          <div><CheckCircle2 size={18} color="var(--primary)" /> Free estimates</div>
         </div>
       </div>
 
-      {/* Services Section */}
       <section id="services" className="section section-bg">
         <div className="container">
           <div className="text-center">
-            <h2 className="section-title">Our Services</h2>
+            <h2 className="section-title">Tree Services Built Around Safety and Cleanup</h2>
             <p className="section-subtitle">
-              Comprehensive landscaping and lawn care solutions designed to keep your property looking its absolute best year-round.
+              From hazardous removals to clean stump grinding, Morales Tree Service handles the heavy work with care for your property.
             </p>
           </div>
-          
+
           <div className="grid grid-3">
-            {/* Service 1 */}
-            <div className="service-card">
-              <img src="/images/chins_paving.png" alt="Brick Paving" className="service-image" />
-              <div className="service-content">
-                <div className="service-icon">
-                  <Leaf size={24} />
+            {services.map((service) => (
+              <div className="service-card" key={service.title}>
+                <img src={service.image} alt={service.title} className="service-image" />
+                <div className="service-content">
+                  <div className="service-icon">
+                    <TreePine size={24} />
+                  </div>
+                  <h3 className="service-title">{service.title}</h3>
+                  <p className="service-desc">{service.desc}</p>
+                  <a href={`tel:${cleanPhone}`} className="service-link">
+                    Quote this service <ChevronRight size={16} />
+                  </a>
                 </div>
-                <h3 className="service-title">Patio Hardscapes & Fencing</h3>
-                <p className="service-desc">
-                  High-quality paver patio and sturdy fence installations designed to enhance your outdoor space and protect your boundaries.
-                </p>
-                <a href="#estimate" className="service-link">
-                  Learn more <ChevronRight size={16} />
-                </a>
               </div>
-            </div>
-
-            {/* Service 2 */}
-            <div className="service-card">
-              <img src="/images/fresh-mulch.jpg" alt="Lawn Care & Fertilization" className="service-image" />
-              <div className="service-content">
-                <div className="service-icon">
-                  <Leaf size={24} />
-                </div>
-                <h3 className="service-title">Stump Grinding & Landscaping</h3>
-                <p className="service-desc">
-                  Tree roots big and small stand no match. We keep roots from damaging property and install fresh, clean mulch beds.
-                </p>
-                <a href="#estimate" className="service-link">
-                  Learn more <ChevronRight size={16} />
-                </a>
-              </div>
-            </div>
-
-            {/* Service 3 */}
-            <div className="service-card">
-              <img src="/images/tree-removal.jpg" alt="Tree & Snow Removal" className="service-image" />
-              <div className="service-content">
-                <div className="service-icon">
-                  <Leaf size={24} />
-                </div>
-                <h3 className="service-title">Tree Pruning & Removal</h3>
-                <p className="service-desc">
-                  Safety is our number one priority. Our professional climbers remove and prune trees in a smart, safe, and timely manner.
-                </p>
-                <a href="#estimate" className="service-link">
-                  Learn more <ChevronRight size={16} />
-                </a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Trust / About Section */}
       <section id="about" className="section">
         <div className="container grid grid-2" style={{ alignItems: 'center' }}>
           <div>
-            <h2 className="section-title">Why Choose Us?</h2>
-            <p className="section-subtitle" style={{ margin: '0 0 2rem 0', textAlign: 'left' }}>
-              We are dedicated experts providing top-tier tree care and landscaping services with a focus on safety, reliability, and doing it right the first time.
+            <h2 className="section-title">Why Choose Morales?</h2>
+            <p className="section-subtitle left-subtitle">
+              Tree work feels risky because it is. The new page puts trust signals next to the action: experience, insurance, clear estimates, and cleanup.
             </p>
-            
+
             <div className="feature-list">
               <div className="feature-item">
-                <CheckCircle2 className="feature-icon" size={24} />
+                <ShieldCheck className="feature-icon" size={24} />
                 <div>
-                  <h4 className="feature-item-title">Fully Licensed & Insured</h4>
-                  <p className="feature-item-desc">Peace of mind knowing your property is protected.</p>
+                  <h4 className="feature-item-title">Fully Equipped & Insured</h4>
+                  <p className="feature-item-desc">A prepared crew and insured service help protect your property from start to finish.</p>
                 </div>
               </div>
               <div className="feature-item">
-                <CheckCircle2 className="feature-icon" size={24} />
+                <Clock className="feature-icon" size={24} />
                 <div>
-                  <h4 className="feature-item-title">Satisfaction Guaranteed</h4>
-                  <p className="feature-item-desc">We don't consider the job done until you're completely happy.</p>
+                  <h4 className="feature-item-title">Clear Next Step</h4>
+                  <p className="feature-item-desc">Every high-intent section points to calling for a free estimate.</p>
                 </div>
               </div>
               <div className="feature-item">
-                <CheckCircle2 className="feature-icon" size={24} />
+                <Truck className="feature-icon" size={24} />
                 <div>
-                  <h4 className="feature-item-title">Professional & Reliable</h4>
-                  <p className="feature-item-desc">Clear communication, on-time service, and attention to detail.</p>
+                  <h4 className="feature-item-title">Cleanup-Oriented Crew</h4>
+                  <p className="feature-item-desc">Removal, trimming, stump grinding, land clearing, and debris handling are framed as one finished job.</p>
                 </div>
               </div>
             </div>
-            
-            <a href="#estimate" className="btn btn-primary" style={{ marginTop: '2.5rem', display: 'inline-block' }}>
-              Learn More About Us
+
+            <a href={`tel:${cleanPhone}`} className="btn btn-primary about-cta">
+              Call {phone}
             </a>
           </div>
-          
+
           <div className="trust-image-wrapper">
-            <img src="/images/mulch-installation-workers.jpg" alt="Our team at work" style={{ width: '100%', height: '500px', objectFit: 'cover' }} />
+            <img src="/images/cutting-small-tree.jpg" alt="Tree cutting and trimming work" className="trust-image" />
             <div className="trust-badge">
-              <div className="trust-badge-number">10+</div>
-              <div style={{ fontWeight: 600, color: 'var(--text-main)', lineHeight: 1.2 }}>
+              <div className="trust-badge-number">18+</div>
+              <div className="trust-badge-copy">
                 Years of <br />Experience
               </div>
             </div>
@@ -184,136 +207,109 @@ function App() {
         </div>
       </section>
 
-      {/* The Process Section */}
       <section id="process" className="section section-bg">
         <div className="container">
           <div className="text-center">
-            <h2 className="section-title">The Tree Care Process</h2>
+            <h2 className="section-title">A Simple Estimate Process</h2>
             <p className="section-subtitle">
-              From climbing to grinding, we handle every step of the tree removal process safely and efficiently.
+              Get a clear plan before work begins, then let the crew handle the cutting, grinding, chipping, and cleanup.
             </p>
           </div>
-          <div className="grid grid-4" style={{ gap: '1.5rem', marginTop: '2rem' }}>
-            <div className="process-card text-center" style={{ padding: '1.5rem', background: 'var(--bg-color)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-              <img src="/images/process-cut.webp" alt="Climb" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '12px', marginBottom: '1rem' }} />
-              <h3 className="service-title" style={{ marginBottom: '0.5rem' }}>1. Climb</h3>
-              <p className="service-desc">Our expert climbers safely scale trees of any size to begin work.</p>
+          <div className="grid grid-4 process-grid">
+            <div className="process-card text-center">
+              <img src="/images/process-climb.webp" alt="Call Morales Tree Service" />
+              <h3 className="service-title">1. Call</h3>
+              <p className="service-desc">Describe the tree, stump, or clearing project and share the property location.</p>
             </div>
-            <div className="process-card text-center" style={{ padding: '1.5rem', background: 'var(--bg-color)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-              <img src="/images/process-grind.webp" alt="Cut" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '12px', marginBottom: '1rem' }} />
-              <h3 className="service-title" style={{ marginBottom: '0.5rem' }}>2. Cut</h3>
-              <p className="service-desc">Precision cutting ensures branches fall exactly where planned.</p>
+            <div className="process-card text-center">
+              <img src="/images/process-cut.webp" alt="Tree cutting work" />
+              <h3 className="service-title">2. Review</h3>
+              <p className="service-desc">Morales reviews risk, access, equipment needs, timing, and cleanup.</p>
             </div>
-            <div className="process-card text-center" style={{ padding: '1.5rem', background: 'var(--bg-color)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-              <img src="/images/process-chip.webp" alt="Chip" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '12px', marginBottom: '1rem' }} />
-              <h3 className="service-title" style={{ marginBottom: '0.5rem' }}>3. Chip</h3>
-              <p className="service-desc">We clean up thoroughly by chipping all branches on-site.</p>
+            <div className="process-card text-center">
+              <img src="/images/process-chip.webp" alt="Chipping branches" />
+              <h3 className="service-title">3. Estimate</h3>
+              <p className="service-desc">You get a clear estimate before the crew starts work.</p>
             </div>
-            <div className="process-card text-center" style={{ padding: '1.5rem', background: 'var(--bg-color)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-              <img src="/images/process-climb.webp" alt="Grind" style={{ width: '100%', height: '200px', objectFit: 'cover', borderRadius: '12px', marginBottom: '1rem' }} />
-              <h3 className="service-title" style={{ marginBottom: '0.5rem' }}>4. Grind</h3>
-              <p className="service-desc">Stumps are ground down below the surface, leaving a clean yard.</p>
+            <div className="process-card text-center">
+              <img src="/images/process-grind.webp" alt="Stump grinding" />
+              <h3 className="service-title">4. Cleanup</h3>
+              <p className="service-desc">The job finishes with grinding, chipping, hauling, or cleanup as scoped.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Recent Work Gallery */}
-      <section id="gallery" className="section">
+      <section id="gallery" className="section section-bg">
         <div className="container">
           <div className="text-center">
-            <h2 className="section-title">Our Recent Work</h2>
+            <h2 className="section-title">Work Gallery</h2>
             <p className="section-subtitle">
-              Take a look at some of our latest tree removal, mulching, and hardscaping projects in the Schaumburg area.
+              See the kind of tree removal, trimming, cutting, and cleanup work Morales Tree Service can help with.
             </p>
           </div>
-          <div className="grid grid-3" style={{ gap: '1rem' }}>
-            <img src="/images/red-mulch-bed.jpg" alt="Red Mulch Bed" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/stone-pathway-soil.jpg" alt="Stone Pathway" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/sod-installation.jpg" alt="Sod Installation" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            
-            <img src="/images/climbing-tree-cut.jpg" alt="Arborist climbing tree" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/cutting-small-tree.jpg" alt="Cutting tree branches" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/green-lift-tree.jpg" alt="Tree service lift" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            
-            <img src="/images/red-mulch-utility.jpg" alt="Red Mulch Landscape" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/paver-install.jpg" alt="Paver patio installation" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/uprooted-tree.jpg" alt="Tree Removal Services" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-
-            <img src="/images/red-mulch-wide.jpg" alt="Red Mulch Wide Shot" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/tree-log.jpg" alt="Cut tree logs" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
-            <img src="/images/paver-install-2.jpg" alt="Completed paver patio" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '12px' }} />
+          <div className="grid grid-3 gallery-grid">
+            {gallery.map(([src, alt]) => (
+              <img key={src} src={src} alt={alt} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section id="testimonials" className="section section-bg">
+      <section id="testimonials" className="section">
         <div className="container">
           <div className="text-center">
-            <h2 className="section-title">4.9★ / 250+ Verified Reviews</h2>
+            <h2 className="section-title">Reviews and Customer Confidence</h2>
             <p className="section-subtitle">
-              Don't just take our word for it. Here is what homeowners in the area have to say about our services.
+              Homeowners call Morales when they want fair pricing, a dependable crew, and tree work cleaned up the right way.
             </p>
           </div>
-          
+
           <div className="grid grid-3">
             <div className="testimonial-card">
-              <div className="stars">
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-              </div>
+              <Stars />
               <p className="quote">
-                "They did an excellent job trimming a large tree in my back yard. Then cleaned up afterwards. On time, very friendly, fair prices. Will hire them again."
+                "I highly recommend Morales Tree Service. They showed up as promised and did a great job! And they were fairly priced also."
               </p>
               <div className="author">
-                <div className="author-avatar">S</div>
+                <div className="author-avatar">Y</div>
                 <div>
-                  <div className="author-name">Scott H.</div>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Local Homeowner</div>
+                  <div className="author-name">Yvonne S.</div>
+                  <div className="author-meta">St. Charles</div>
                 </div>
               </div>
             </div>
-            
-            <div className="testimonial-card">
+            <div className="testimonial-card proof-card">
               <div className="stars">
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
+                <ShieldCheck size={20} />
+                <CheckCircle2 size={20} />
+                <Truck size={20} />
               </div>
               <p className="quote">
-                "Super courteous, punctual and excellent communication. Exceptional value for the quality. Will call again. I would recommend them to friends and family."
+                Fully equipped and insured tree service for removals, trimming, stump grinding, land clearing, planting, and firewood.
               </p>
               <div className="author">
                 <div className="author-avatar">M</div>
                 <div>
-                  <div className="author-name">Mabalene P.</div>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Local Homeowner</div>
+                  <div className="author-name">Morales Tree Service</div>
+                  <div className="author-meta">Since 2008</div>
                 </div>
               </div>
             </div>
-
-            <div className="testimonial-card">
+            <div className="testimonial-card proof-card">
               <div className="stars">
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
-                <Star fill="currentColor" size={20} />
+                <Phone size={20} />
+                <Clock size={20} />
+                <BadgeCheck size={20} />
               </div>
               <p className="quote">
-                "I received a prompt quote, and I decided to go with him. He came the day he said he would, and they did a GREAT job! I’d use this service again in the future!"
+                Call for a free estimate and get a clear next step for hazardous trees, overgrown branches, stumps, and clearing projects.
               </p>
               <div className="author">
-                <div className="author-avatar">L</div>
+                <div className="author-avatar">$</div>
                 <div>
-                  <div className="author-name">Lynn H.</div>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>Local Homeowner</div>
+                  <div className="author-name">Free Estimates</div>
+                  <div className="author-meta">Call {phone}</div>
                 </div>
               </div>
             </div>
@@ -321,129 +317,122 @@ function App() {
         </div>
       </section>
 
-      {/* CTA Banner */}
       <section className="cta-banner">
         <div className="container cta-banner-content">
-          <h2 className="cta-banner-title">Ready for Expert Tree Care?</h2>
+          <h2 className="cta-banner-title">Do not wait for a risky tree to get worse.</h2>
           <p className="cta-banner-desc">
-            Contact us today for a free, no-obligation quote. Safety above all else.
+            Call Morales Tree Service for a free estimate on removal, trimming, land clearing, stump grinding, planting, or firewood.
           </p>
-          <a href="#estimate" className="btn btn-white" style={{ display: 'inline-block' }}>
-            Get Your Free Quote Now
+          <a href={`tel:${cleanPhone}`} className="btn btn-white">
+            Call {phone}
           </a>
         </div>
       </section>
 
-      {/* Estimate Request Form Section */}
       <section id="estimate" className="section">
         <div className="container">
           <div className="text-center">
             <h2 className="section-title">Request a Free Estimate</h2>
             <p className="section-subtitle">
-              Fill out the form below and we will reach out to schedule your assessment.
+              Tell Morales what needs to be removed, trimmed, ground, planted, or cleared. For the fastest response, call directly.
             </p>
           </div>
-          
-          <div style={{ maxWidth: '800px', margin: '0 auto', background: 'var(--bg-color)', padding: '3rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)' }}>
+
+          <div className="estimate-panel">
             <form className="quote-form" onSubmit={(e) => e.preventDefault()}>
-              <div className="grid grid-2" style={{ gap: '1.5rem', marginBottom: '1.5rem' }}>
+              <div className="grid grid-2 form-grid">
                 <div className="form-group">
                   <label htmlFor="name" className="form-label">Name *</label>
                   <input type="text" id="name" required className="form-control" />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="email" className="form-label">Email *</label>
-                  <input type="email" id="email" required className="form-control" />
-                </div>
-              </div>
-              
-              <div className="grid grid-2" style={{ gap: '1.5rem', marginBottom: '1.5rem' }}>
-                <div className="form-group">
                   <label htmlFor="phone" className="form-label">Phone Number *</label>
                   <input type="tel" id="phone" required className="form-control" />
                 </div>
+              </div>
+
+              <div className="grid grid-2 form-grid">
                 <div className="form-group">
-                  <label htmlFor="address" className="form-label">Street Address</label>
-                  <input type="text" id="address" className="form-control" />
+                  <label htmlFor="email" className="form-label">Email</label>
+                  <input type="email" id="email" className="form-control" />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="service" className="form-label">Service Needed</label>
+                  <select id="service" className="form-control">
+                    {services.map((service) => (
+                      <option key={service.title}>{service.title}</option>
+                    ))}
+                    <option>Emergency / storm damage</option>
+                  </select>
                 </div>
               </div>
 
-              <div className="grid grid-2" style={{ gap: '1.5rem', marginBottom: '1.5rem' }}>
-                <div className="form-group">
-                  <label htmlFor="city" className="form-label">City</label>
-                  <input type="text" id="city" className="form-control" />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="state" className="form-label">State</label>
-                  <input type="text" id="state" className="form-control" />
-                </div>
-              </div>
-              
-              <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <div className="form-group form-spacing">
                 <label htmlFor="description" className="form-label">Project Description</label>
-                <textarea id="description" rows="4" className="form-control"></textarea>
+                <textarea id="description" rows="4" className="form-control" placeholder="Tell us what needs to be removed, trimmed, ground, planted, or cleared."></textarea>
               </div>
-              
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '1rem', fontSize: '1.125rem' }}>
-                Submit Quote Request
-              </button>
+
+              <a href={`tel:${cleanPhone}`} className="btn btn-primary form-call-button">
+                Call Instead: {phone}
+              </a>
             </form>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
       <footer id="contact" className="footer">
         <div className="container">
           <div className="footer-top">
             <div className="footer-brand">
               <div className="footer-logo">
-                <Leaf size={28} color="var(--primary)" />
-                <span>Chino's Tree Care</span>
+                <TreePine size={28} color="var(--primary)" />
+                <span>Morales Tree Service</span>
               </div>
               <p className="footer-desc">
-                Providing premium tree removal, pruning, stump grinding, and patio hardscapes. We do it right the first time.
+                Tree removal, trimming, land clearing, stump grinding, tree planting, firewood, and free estimates for Elgin and surrounding communities.
               </p>
               <div className="social-links">
-                <a href="#" target="_blank" rel="noreferrer">FB</a>
+                <a href={facebook} target="_blank" rel="noreferrer" aria-label="Morales Tree Service on Facebook">FB</a>
+                <a href={yelp} target="_blank" rel="noreferrer" aria-label="Morales Tree Service on Yelp">YP</a>
+                <a href={instagram} target="_blank" rel="noreferrer" aria-label="Morales Tree Service on Instagram"><Camera size={16} /></a>
               </div>
             </div>
-            
+
             <div>
               <h4 className="footer-title">Quick Links</h4>
               <div className="footer-links">
-                <a href="#services">Our Services</a>
-                <a href="#about">About Us</a>
-                <a href="#testimonials">Testimonials</a>
-                <a href="#estimate">Free Estimates</a>
+                <a href="#services">Services</a>
+                <a href="#about">Why Morales</a>
+                <a href="#gallery">Work Gallery</a>
+                <a href="#estimate">Free Estimate</a>
               </div>
             </div>
-            
+
             <div>
               <h4 className="footer-title">Contact Us</h4>
               <div className="footer-contact">
-                <div className="contact-item">
+                <a className="contact-item" href={`tel:${cleanPhone}`}>
                   <Phone size={20} />
-                  <span>630-709-1735</span>
-                </div>
-                <div className="contact-item">
+                  <span>{phone}</span>
+                </a>
+                <a className="contact-item" href={`mailto:${email}`}>
                   <Mail size={20} />
-                  <span>chinostreecare@gmail.com</span>
-                </div>
+                  <span>{email}</span>
+                </a>
                 <div className="contact-item">
                   <MapPin size={20} />
-                  <span>Schaumburg, IL<br/>Covering Cook, Dupage, Kane, Lake, Will, and McHenry</span>
+                  <span>{address}</span>
                 </div>
                 <div className="contact-item">
                   <Clock size={20} />
-                  <span>Mon-Sun: 8:00 AM - 5:00 PM</span>
+                  <span>Call for current scheduling and emergency availability.</span>
                 </div>
               </div>
             </div>
           </div>
-          
+
           <div className="footer-bottom">
-            <p>&copy; {new Date().getFullYear()} Chino's Tree Care. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Morales Tree Service. All rights reserved.</p>
           </div>
         </div>
       </footer>
